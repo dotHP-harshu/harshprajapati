@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { ABOUT_DATA, ASSISTANT_NAME } from "../data/about";
 import { useEditor, MIN_TERMINAL_HEIGHT } from "../context/EditorContext";
+import Markdown from "./Markdown";
 
 interface ChatEntry {
   role: "user" | "assistant";
@@ -25,26 +26,39 @@ const SUGGESTIONS = [
 
 const FLOAT_MODE_KEY = "harshPortfolioAssistantFloatMode";
 const FLOAT_RECT_KEY = "harshPortfolioAssistantFloatRect";
+const HISTORY_KEY = "harshPortfolioAssistantHistory";
 const MIN_FLOAT_W = 320;
 const MIN_FLOAT_H = 240;
 
-function formatLinks(text: string) {
-  const parts = text.split(/(https?:\/\/[^\s)]+)/g);
-  return parts.map((part, index) =>
-    part.startsWith("http://") || part.startsWith("https://") ? (
-      <a
-        key={index}
-        href={part}
-        target="_blank"
-        rel="noopener noreferrer"
-        className="text-syntax-string underline decoration-white/20 hover:decoration-primary hover:text-primary transition-colors break-all"
-      >
-        {part}
-      </a>
-    ) : (
-      <span key={index}>{part}</span>
-    ),
-  );
+function defaultGreeting(): ChatEntry {
+  return {
+    role: "assistant",
+    content: `Hello! I'm ${ASSISTANT_NAME}, the assistant for Harsh Prajapati's portfolio. Ask me about his projects, skills, experience, or how to get in touch. Try the suggestions below, or type /clear to reset the session.`,
+  };
+}
+
+function readHistory(): ChatEntry[] {
+  if (typeof window === "undefined") return [defaultGreeting()];
+  try {
+    const raw = localStorage.getItem(HISTORY_KEY);
+    if (raw) {
+      const parsed = JSON.parse(raw) as ChatEntry[];
+      if (
+        Array.isArray(parsed) &&
+        parsed.every(
+          (e) =>
+            e &&
+            (e.role === "user" || e.role === "assistant") &&
+            typeof e.content === "string",
+        )
+      ) {
+        return parsed.slice(-40);
+      }
+    }
+  } catch {
+    /* ignore malformed data */
+  }
+  return [defaultGreeting()];
 }
 
 function defaultFloatRect(): FloatRect {
@@ -84,7 +98,7 @@ function TerminalPanel() {
   const { isTerminalOpen, terminalHeight, closeTerminal, setTerminalHeight } =
     useEditor();
 
-  const [entries, setEntries] = useState<ChatEntry[]>([]);
+  const [entries, setEntries] = useState<ChatEntry[]>(readHistory);
   const [input, setInput] = useState("");
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -110,13 +124,12 @@ function TerminalPanel() {
   } | null>(null);
 
   useEffect(() => {
-    setEntries([
-      {
-        role: "assistant",
-        content: `Hello! I'm ${ASSISTANT_NAME}, the assistant for Harsh Prajapati's portfolio. Ask me about his projects, skills, experience, or how to get in touch. Try the suggestions below, or type /clear to reset the session.`,
-      },
-    ]);
-  }, []);
+    try {
+      localStorage.setItem(HISTORY_KEY, JSON.stringify(entries.slice(-40)));
+    } catch {
+      /* ignore quota/availability errors */
+    }
+  }, [entries]);
 
   useEffect(() => {
     if (!isTerminalOpen) return;
@@ -230,9 +243,14 @@ function TerminalPanel() {
     if (!message || isLoading) return;
 
     if (message === "/clear") {
-      setEntries([]);
+      setEntries([defaultGreeting()]);
       setError(null);
       setInput("");
+      try {
+        localStorage.removeItem(HISTORY_KEY);
+      } catch {
+        /* ignore */
+      }
       inputRef.current?.focus();
       return;
     }
@@ -312,7 +330,7 @@ function TerminalPanel() {
                   {ASSISTANT_NAME}:
                 </span>
                 <span className="text-vsc-text whitespace-pre-wrap break-words">
-                  {formatLinks(entry.content)}
+                  <Markdown text={entry.content} />
                 </span>
               </div>
             )}

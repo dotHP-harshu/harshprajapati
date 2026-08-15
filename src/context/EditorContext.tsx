@@ -53,25 +53,22 @@ export const EditorProvider: React.FC<{ children: React.ReactNode }> = ({
 
   const closeTab = useCallback(
     (tab: TabObjectInterface) => {
-      setOpenedTabs((prev) => {
-        const tabIndex = prev.findIndex((t) => t.tab === tab.tab);
-        if (tabIndex === -1) return prev;
+      const tabIndex = openedTabs.findIndex((t) => t.tab === tab.tab);
+      if (tabIndex === -1) return;
 
-        const newTabs = prev.filter((t) => t.tab !== tab.tab);
+      const newTabs = openedTabs.filter((t) => t.tab !== tab.tab);
+      setOpenedTabs(newTabs);
 
-        if (activeTab.tab === tab.tab) {
-          if (newTabs.length > 0) {
-            const nextTab = newTabs[tabIndex] || newTabs[tabIndex - 1];
-            router.push(TAB_TO_PATH[nextTab.tab]);
-          } else {
-            router.push("/");
-          }
+      if (activeTab.tab === tab.tab) {
+        if (newTabs.length > 0) {
+          const nextTab = newTabs[tabIndex] || newTabs[tabIndex - 1];
+          router.push(TAB_TO_PATH[nextTab.tab]);
+        } else {
+          router.push("/");
         }
-
-        return newTabs;
-      });
+      }
     },
-    [activeTab.tab, router],
+    [openedTabs, activeTab.tab, router],
   );
 
   return (

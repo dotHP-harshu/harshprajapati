@@ -18,106 +18,67 @@ function ContactTab() {
     () => {
       if (!contactRef.current) return;
 
-      // Create a master timeline for the step-by-step reveal
-      const tl = gsap.timeline({
-        defaults: { ease: "power3.out", duration: 0.4 },
+      // Hide animated blocks before the reveal starts.
+      gsap.set([".header", ".links-section", ".form-section"], {
+        autoAlpha: 0,
+        y: 16,
       });
 
-      // 1. Start the sequence with snappier transitions
-      tl.fromTo(
-        ".terminal-header",
-        { opacity: 0, y: 10 },
-        { opacity: 1, y: 0, duration: 0.3 },
-      ).fromTo(
-        ".terminal-title",
-        { text: "" },
-        {
-          text: "TERMINAL",
-          duration: 0.4,
-          ease: "none",
-        },
-      );
+      // Master timeline for the step-by-step reveal.
+      const tl = gsap.timeline({
+        defaults: { ease: "power3.out", duration: 0.45 },
+      });
 
-      // Step 2: Show the main command line
+      // 1. Header: slide in, then type the name
       tl.fromTo(
-        ".command-block",
-        { opacity: 0, y: 10 },
-        { opacity: 1, y: 0 },
-        "+=0.1",
+        ".header",
+        { autoAlpha: 0, y: 16 },
+        { autoAlpha: 1, y: 0, duration: 0.45 },
       ).fromTo(
-        ".main-command-text",
+        ".header-title",
         { text: "" },
         {
-          text: "contact --all",
+          text: "Harsh Prajapati",
           duration: 0.5,
           ease: "none",
         },
+        "-=0.25",
       );
 
-      // Step 3: Reveal command output lines faster
-      tl.fromTo(
-        ".command-line",
-        { opacity: 0, y: 5 },
-        {
-          opacity: 1,
-          y: 0,
-          stagger: 0.08,
-          duration: 0.3,
-        },
-        "+=0.1",
-      );
-
-      // Step 4: Reveal the external links section
+      // 2. Links section: slide in, then stagger the contact items
       tl.fromTo(
         ".links-section",
-        { opacity: 0, y: 10 },
-        { opacity: 1, y: 0 },
+        { autoAlpha: 0, y: 16 },
+        { autoAlpha: 1, y: 0, duration: 0.45 },
         "+=0.2",
       ).fromTo(
-        ".external-comment",
-        { text: "" },
-        {
-          text: "// External Links",
-          duration: 0.6,
-          ease: "none",
-        },
-      );
-
-      // Step 5: Reveal contact items
-      tl.fromTo(
         ".contact-item",
-        { opacity: 0, x: -10 },
+        { autoAlpha: 0, x: -14 },
         {
-          opacity: 1,
+          autoAlpha: 1,
           x: 0,
-          stagger: 0.05,
-          duration: 0.3,
+          stagger: 0.08,
+          duration: 0.35,
         },
-        "-=0.2",
+        "-=0.3",
       );
 
-      // Step 6: Reveal form section with a smooth slide-in
+      // 3. Form section: slide in, then stagger the fields
       tl.fromTo(
         ".form-section",
-        { opacity: 0, y: 20 },
+        { autoAlpha: 0, y: 20 },
+        { autoAlpha: 1, y: 0, duration: 0.45 },
+        "+=0.2",
+      ).fromTo(
+        ".form-group",
+        { autoAlpha: 0, y: 10 },
         {
-          opacity: 1,
+          autoAlpha: 1,
           y: 0,
-          duration: 0.5,
-          ease: "power3.out",
+          stagger: 0.07,
+          duration: 0.35,
         },
-        "+=0.1",
-      );
-
-      // Step 7: Reveal footer section
-      tl.fromTo(
-        ".footer-section",
-        { opacity: 0 },
-        {
-          opacity: 1,
-          duration: 0.4,
-        },
-        "-=0.2",
+        "-=0.35",
       );
     },
     { scope: contactRef },
@@ -223,73 +184,22 @@ function ContactTab() {
       >
         <div className="">
           {/* HEADER */}
-          <div className="terminal-header mb-6 max-sm:text-sm">
-            <div className="flex items-center gap-3">
-              <div className="flex items-center gap-2">
-                <i className="codicon codicon-terminal text-syntax-type text-[18px]"></i>
-                <span className="text-syntax-type font-bold terminal-title">
-                  portfolio-terminal
-                </span>
-              </div>
-            </div>
-          </div>
-
-          {/* COMMAND BLOCK */}
-          <div className="command-block mb-6 space-y-1 max-sm:text-sm">
-            <div className="flex items-center gap-2 main-command-line whitespace-nowrap">
-              <span className="text-syntax-type font-bold">➜</span>
-              <span className="text-syntax-tag font-bold">~/contact</span>
-              <span className="text-syntax-string font-bold">git:(</span>
-              <span className="text-red-500 font-bold">main</span>
-              <span className="text-syntax-string font-bold">)</span>
-              <span className="text-on-surface main-command-text">
-                npm run build:secure
-              </span>
-            </div>
-            <div className="text-vsc-text-dim mt-4 space-y-1 pl-4 border-l-2 border-vsc-border">
-              <p className="flex items-center gap-2 command-line whitespace-nowrap">
-                <i className="codicon codicon-check text-green-500 text-[14px]"></i>
-                <span>portfolio-contact@1.0.0 build</span>
-              </p>
-              <p className="flex items-center gap-2 command-line whitespace-nowrap">
-                <i className="codicon codicon-check text-green-400 text-[14px]"></i>
-                <span>node scripts/connect.js --secure-mode</span>
-              </p>
-              <p className="mt-4 text-blue-400 font-bold tracking-widest flex items-center gap-2 command-line whitespace-nowrap">
-                <i className="codicon codicon-shield text-[16px]"></i>
-                <span> --- SECURE CONNECTION ESTABLISHED ---</span>
-              </p>
-              <p className="text-syntax-string flex items-center gap-2 command-line whitespace-nowrap">
-                <i className="codicon codicon-pass text-[14px]"></i>
-                <span>Authentication successful. Welcome, user.</span>
-              </p>
-              <p className="text-vsc-text-dim flex items-center gap-2 command-line whitespace-nowrap">
-                <i className="codicon codicon-info text-[14px]"></i>
-                <span className="w-full whitespace-nowrap">
-                  Available for: Full-time roles, Freelance projects, and
-                  Collaborations.
-                </span>
-              </p>
-              <p className="text-vsc-text-dim flex items-center gap-2 italic command-line whitespace-nowrap">
-                <i className="codicon codicon-terminal text-[14px]"></i>
-                <span>Current status: Open to new opportunities.</span>
-              </p>
-            </div>
+          <div className="header">
+            <p className="text-syntax-comment text-lg external-comment">
+              // Contact
+            </p>
+            <h2 className="text-xl mt-4 mb-2 header-title">Harsh Prajapati</h2>
+            <p className="text-base text-vsc-text-dim">
+              Open to Full-time, freelance, and collaborations.
+            </p>
           </div>
 
           {/* EXTERNAL LINKS  */}
           <div className="links-section mt-12 space-y-6">
-            <div className="flex flex-col gap-2 pl-4 mb-4">
-              <p className="text-syntax-comment italic text-[13px] external-comment">
-                // You can reach me through any of these channels or use the
-                form below.
+            <div className="flex flex-col gap-2 mb-4">
+              <p className="text-syntax-comment  text-lg external-comment">
+                $ Links
               </p>
-            </div>
-            <div className="flex items-center gap-2 px-4 py-2 bg-white/5 border-l-2 border-primary">
-              <i className="codicon codicon-terminal text-primary text-[16px]"></i>
-              <span className="text-syntax-type font-bold text-[13px] tracking-wider uppercase">
-                external_resources.sh --list
-              </span>
             </div>
 
             <div className="space-y-3 pl-4">
@@ -298,13 +208,10 @@ function ContactTab() {
                   key={contact.label}
                   className="contact-item group flex items-center gap-3 font-mono"
                 >
-                  <span className="text-syntax-keyword font-bold shrink-0">
-                    -
+                  <span className="uppercase text-base shrink-0">
+                    {contact.label}:
                   </span>
-                  <span className="text-vsc-text-dim uppercase text-[12px] shrink-0">
-                    GET_{contact.label}_LINK:
-                  </span>
-                  <div className="h-px flex-1 border-t border-dashed border-white/10 group-hover:border-white/20 transition-colors"></div>
+                  {/* <div className="h-px flex-1 border-t border-dashed border-white/10 group-hover:border-white/20 transition-colors"></div> */}
                   <a
                     href={contact.link}
                     target="_blank"
@@ -322,75 +229,54 @@ function ContactTab() {
           </div>
 
           {/* FORM */}
-          <div className="form-section">
+          <div className="form-section mt-12">
+            <p className="text-syntax-comment text-lg external-comment">
+              $ Send Message
+            </p>
             <form className="space-y-6 mt-8 pl-4" onSubmit={handleFormSubmit}>
-              <div className="group transition-all">
-                <div className="flex flex-col md:flex-row md:items-center space-y-2 md:space-y-0">
-                  <label className="text-syntax-type font-bold mr-3 shrink-0 flex items-center gap-2">
-                    <i className="codicon codicon-symbol-field text-[14px]"></i>
+              <div className="group form-group transition-all">
+                <div className="flex flex-col space-y-1">
+                  <label className="text-syntax-type mr-3 shrink-0 flex items-center gap-2">
                     enter_name:
                   </label>
                   <input
                     type="text"
                     placeholder="Your Full Name"
-                    className="bg-surface-container-low border border-vsc-border rounded-sm outline-none focus:border-primary text-syntax-string px-3 py-1.5 font-mono w-full md:max-w-md transition-colors shadow-inner"
+                    className="bg-surface-container-low border border-vsc-border rounded-sm outline-none focus:border-primary text-vsc-text-dim px-3 py-1.5 font-mono w-full md:max-w-md transition-colors shadow-inner"
                   />
                 </div>
               </div>
-              <div className="group transition-all">
-                <div className="flex flex-col md:flex-row md:items-center space-y-2 md:space-y-0">
-                  <label className="text-syntax-type font-bold mr-3 shrink-0 flex items-center gap-2">
-                    <i className="codicon codicon-mail text-[14px]"></i>
-                    enter_email:
-                  </label>
+              <div className="group form-group transition-all">
+                <div className="flex flex-col space-y-1">
+                  <label className="text-syntax-type block">enter_email:</label>
                   <input
                     type="email"
                     placeholder="email@example.com"
-                    className="bg-surface-container-low border border-vsc-border rounded-sm outline-none focus:border-primary text-syntax-string px-3 py-1.5 font-mono w-full md:max-w-md transition-colors shadow-inner"
+                    className="bg-surface-container-low border border-vsc-border rounded-sm outline-none focus:border-primary text-vsc-text-dim px-3 py-1.5 font-mono w-full md:max-w-md transition-colors shadow-inner"
                   />
                 </div>
               </div>
-              <div className="group transition-all">
-                <div className="flex flex-col space-y-3">
-                  <label className="text-syntax-type font-bold flex items-center gap-2">
-                    <i className="codicon codicon-comment-discussion text-[14px]"></i>
+              <div className="group form-group transition-all">
+                <div className="flex flex-col space-y-1">
+                  <label className="text-syntax-type block">
                     enter_message:
                   </label>
                   <textarea
                     rows={6}
                     placeholder="Type your message or project inquiry here..."
-                    className="bg-surface-container-low border border-vsc-border rounded-sm outline-none focus:border-primary text-syntax-string p-4 font-mono w-full max-w-2xl resize-none block transition-colors shadow-inner"
+                    className="bg-surface-container-low border border-vsc-border rounded-sm outline-none focus:border-primary text-vsc-text-dim p-4 font-mono w-full max-w-2xl resize-none block transition-colors shadow-inner"
                   ></textarea>
                 </div>
               </div>
-              <div className="pt-6 flex items-center space-x-6">
+              <div className="pt-2 form-group flex items-center space-x-6">
                 <button
                   type="submit"
-                  className="group flex items-center gap-2 bg-primary text-on-surface px-6 py-2.5 font-mono text-[13px] font-bold hover:bg-primary-dim transition-all focus:outline-none rounded-sm shadow-lg active:scale-95"
+                  className="group flex items-center gap-2 bg-primary text-on-surface px-6 py-2.5 font-mono text-[13px] hover:bg-primary-dim transition-all focus:outline-none rounded-sm shadow-lg active:scale-95"
                 >
-                  <i className="codicon codicon-send group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform"></i>
-                  EXECUTE_SEND.SH
+                  [ Send Message]
                 </button>
               </div>
             </form>
-          </div>
-
-          {/* FOOTER */}
-          <div className="footer-section">
-            <div className="mt-6 text-[12px] opacity-40 border-t border-vsc-border pt-6 text-on-surface font-mono space-y-1">
-              <p className="flex items-center gap-2">
-                <i className="codicon codicon-info"></i>
-                <span className="whitespace-nowrap">
-                  // End of transmission script
-                </span>
-              </p>
-              <p className="flex items-center gap-2">
-                <i className="codicon codicon-lock"></i>
-                <span className="whitespace-nowrap">
-                  // All data is processed via secure handshake
-                </span>
-              </p>
-            </div>
           </div>
         </div>
       </div>

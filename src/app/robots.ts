@@ -5,10 +5,12 @@ export default function robots(): MetadataRoute.Robots {
   const allowAll = [
     "Googlebot",
     "Googlebot-Image",
+    "Google-Extended",
     "Bingbot",
     "DuckDuckBot",
     "Yandex",
     "Baiduspider",
+    "PerplexityBot",
   ];
 
   const aiBots = [
@@ -18,8 +20,6 @@ export default function robots(): MetadataRoute.Robots {
     "ClaudeBot",
     "Claude-Web",
     "anthropic-ai",
-    "PerplexityBot",
-    "Google-Extended",
     "CCBot",
     "Applebot-Extended",
     "cohere-ai",

@@ -1,20 +1,24 @@
 {
   "short_name": "DotHP",
   "name": "Harsh Prajapati | Web Developer Portfolio",
+  "description": "Full-stack developer portfolio of Harsh Prajapati — projects, skills, resume, and contact.",
+  "lang": "en",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#1e1e1e",
+  "theme_color": "#1e1e1e",
   "icons": [
     {
-      "src": "/images/dothp-logo.png",
-      "sizes": "64x64 32x32 24x24 16x16",
-      "type": "image/x-icon"
+      "src": "/icons/icon-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
     },
     {
-      "src": "/images/dothp-logo.png",
+      "src": "/icons/icon-512x512.png",
+      "sizes": "512x512",
       "type": "image/png",
-      "sizes": "192x192"
+      "purpose": "any maskable"
     }
-  ],
-  "start_url": ".",
-  "display": "standalone",
-  "theme_color": "#1e1e1e",
-  "background_color": "#1e1e1e"
+  ]
 }

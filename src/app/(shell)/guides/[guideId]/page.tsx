@@ -18,12 +18,18 @@ export async function generateMetadata({
 
   if (!guide) return {};
 
-  return buildMetadata({
+  const metadata = buildMetadata({
     title: `${guide.name} — Guide`,
     description: guide.summary,
     path: `/guides/${guide.guideId}`,
     keywords: guide.topics,
   });
+
+  // Use the co-located opengraph-image.tsx route for a per-guide social card.
+  delete metadata.openGraph?.images;
+  delete metadata.twitter?.images;
+
+  return metadata;
 }
 
 export default async function GuidePage({

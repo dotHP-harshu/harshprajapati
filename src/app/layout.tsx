@@ -9,6 +9,7 @@ import {
   buildMetadata,
   personSchema,
   websiteSchema,
+  organizationSchema,
 } from "@/lib/seo";
 
 export const metadata: Metadata = {
@@ -21,11 +22,14 @@ export const metadata: Metadata = {
   verification: {
     google: "Xs8KleUBiF04C_6zZ_MVSPKDIfiga_YGolK2r2N8_AI",
   },
-  icons: [{ rel: "icon", url: "/images/dothp-logo.png" }],
+  icons: {
+    icon: [{ url: "/favicon.ico", sizes: "any", type: "image/x-icon" }],
+    apple: [{ url: "/apple-touch-icon.png" }],
+  },
   manifest: "/manifest.json",
 };
 
-const jsonLd = [personSchema(), websiteSchema()];
+const jsonLd = [personSchema(), websiteSchema(), organizationSchema()];
 
 export const viewport: Viewport = {
   width: "device-width",

@@ -18,12 +18,18 @@ export async function generateMetadata({
 
   if (!lab) return {};
 
-  return buildMetadata({
+  const metadata = buildMetadata({
     title: `${lab.name} — Lab`,
     description: lab.description,
     path: `/labs/${lab.labId}`,
     keywords: lab.features,
   });
+
+  // Use the co-located opengraph-image.tsx route for a per-lab social card.
+  delete metadata.openGraph?.images;
+  delete metadata.twitter?.images;
+
+  return metadata;
 }
 
 export default async function LabPage({

@@ -6,9 +6,9 @@ import { GUIDES } from "@/data/guides";
 import { LABS } from "@/data/labs";
 
 export const SITE_URL = "https://dothp.vercel.app";
-export const SITE_NAME = "Harsh Prajapati | Web Developer Portfolio";
+export const SITE_NAME = "Harsh Prajapati | Full-stack Developer Portfolio";
 export const DEFAULT_DESCRIPTION =
-  "Harsh Prajapati is a web developer focused on fast, responsive, full-stack web applications with AI integrations. Explore projects, skills, and experience on this unique VS Code themed portfolio.";
+  "Harsh Prajapati is a Full-stack web developer focused on fast, responsive, full-stack web applications with AI integrations. Explore projects, skills, and experience on this unique VS Code themed portfolio.";
 export const OG_IMAGE = "/opengraph-image";
 
 function absoluteUrl(path: string) {
@@ -66,11 +66,17 @@ export function buildMetadata({
       siteName: SITE_NAME,
       title: fullTitle,
       description,
-      images: [{ url: absoluteUrl(image), width: 1200, height: 630, alt: fullTitle }],
-      ...(type === "profile" ? { profile: { firstName: "Harsh", lastName: "Prajapati" } } : {}),
+      images: [
+        { url: absoluteUrl(image), width: 1200, height: 630, alt: fullTitle },
+      ],
+      ...(type === "profile"
+        ? { profile: { firstName: "Harsh", lastName: "Prajapati" } }
+        : {}),
     },
     twitter: {
       card: "summary_large_image",
+      site: "@dothp-harshu",
+      creator: "@dothp-harshu",
       title: fullTitle,
       description,
       images: [absoluteUrl(image)],
@@ -132,7 +138,10 @@ export function organizationSchema() {
   };
 }
 
-export function breadcrumbSchema(pathname: string, segments: { name: string; href: string }[]) {
+export function breadcrumbSchema(
+  pathname: string,
+  segments: { name: string; href: string }[],
+) {
   const items = [{ name: "Home", href: SITE_URL }, ...segments].map((s, i) => ({
     "@type": "ListItem",
     position: i + 1,

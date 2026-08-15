@@ -12,31 +12,33 @@ const staticRoutes = [
   { path: "/contact", priority: 0.7, changeFrequency: "monthly" },
 ] as const;
 
+const LAST_MODIFIED = "2026-01-01";
+
 export default function sitemap(): MetadataRoute.Sitemap {
   const entries: MetadataRoute.Sitemap = staticRoutes.map((route) => ({
     url: `${SITE_URL}${route.path}`,
-    lastModified: new Date(),
+    lastModified: LAST_MODIFIED,
     changeFrequency: route.changeFrequency,
     priority: route.priority,
   }));
 
   const projectEntries: MetadataRoute.Sitemap = PROJECTS.map((project) => ({
     url: `${SITE_URL}/projects/${project.projectId}`,
-    lastModified: new Date(),
+    lastModified: LAST_MODIFIED,
     changeFrequency: "monthly",
     priority: 0.7,
   }));
 
   const guideEntries: MetadataRoute.Sitemap = GUIDES.map((guide) => ({
     url: `${SITE_URL}/guides/${guide.guideId}`,
-    lastModified: new Date(),
+    lastModified: LAST_MODIFIED,
     changeFrequency: "monthly",
     priority: 0.6,
   }));
 
   const labEntries: MetadataRoute.Sitemap = LABS.map((lab) => ({
     url: `${SITE_URL}/labs/${lab.labId}`,
-    lastModified: new Date(),
+    lastModified: LAST_MODIFIED,
     changeFrequency: "monthly",
     priority: 0.6,
   }));

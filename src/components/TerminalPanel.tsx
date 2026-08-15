@@ -99,7 +99,7 @@ function TerminalPanel() {
   const { isTerminalOpen, terminalHeight, closeTerminal, setTerminalHeight } =
     useEditor();
 
-  const [entries, setEntries] = useState<ChatEntry[]>(readHistory);
+  const [entries, setEntries] = useState<ChatEntry[]>([defaultGreeting()]);
   const [input, setInput] = useState("");
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -126,6 +126,10 @@ function TerminalPanel() {
     startY: number;
     rect: FloatRect;
   } | null>(null);
+
+  useEffect(() => {
+    setEntries(readHistory());
+  }, []);
 
   useEffect(() => {
     try {

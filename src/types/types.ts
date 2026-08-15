@@ -74,11 +74,6 @@ export interface EducationDataInterface {
   details?: string[];
 }
 
-export interface FaqDataInterface {
-  question: string;
-  answer: string;
-}
-
 export interface AchievementDataInterface {
   title: string;
   category: "certification" | "award" | "recognition";

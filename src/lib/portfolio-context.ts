@@ -77,12 +77,6 @@ function educationText(): string {
   ).join("\n");
 }
 
-// function faqText(): string {
-//   return FAQ.map((item) => `- Q: ${item.question}\n  A: ${item.answer}`).join(
-//     "\n",
-//   );
-// }
-
 function achievementsText(): string {
   return ACHIEVEMENTS.map((item) => {
     const parts = [
@@ -130,7 +124,6 @@ export function buildCorpus(): CorpusChunk[] {
   chunks.push({ source: "Contact", text: contactText() });
   chunks.push({ source: "Experience", text: experienceText() });
   chunks.push({ source: "Education", text: educationText() });
-  // chunks.push({ source: "FAQ", text: faqText() });
   chunks.push({ source: "Achievements", text: achievementsText() });
   chunks.push({ source: "About this website", text: PORTFOLIO_SITE_CONTEXT });
 
@@ -165,6 +158,7 @@ Name: ${ABOUT_DATA.name}
 Role: ${ABOUT_DATA.role}
 Focus: ${ABOUT_DATA.focus}
 Email: ${ABOUT_DATA.email}
+Current Url: ${ABOUT_DATA.url}
 Time & Date: ${new Date()}
 
 === CONTACT (always available) ===

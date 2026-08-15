@@ -4,7 +4,7 @@ import {
   buildBaseSystemPrompt,
   formatRetrievedChunks,
 } from "@/lib/portfolio-context";
-import { retrieveRelevant } from "@/lib/rag";
+import { retrieveRelevant } from "@/lib/voyage";
 
 export const runtime = "nodejs";
 export const maxDuration = 60;
@@ -66,7 +66,7 @@ export async function POST(request: Request) {
   try {
     const lastUserMessage =
       [...history].reverse().find((m) => m.role === "user")?.content ?? "";
-    const retrieved = await retrieveRelevant(lastUserMessage, client);
+    const retrieved = await retrieveRelevant(lastUserMessage);
 
     const systemPrompt = [
       buildBaseSystemPrompt(),

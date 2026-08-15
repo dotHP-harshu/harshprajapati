@@ -4,6 +4,7 @@ import React, {
   createContext,
   useCallback,
   useContext,
+  useEffect,
   useState,
 } from "react";
 import { usePathname, useRouter } from "next/navigation";
@@ -58,8 +59,12 @@ export const EditorProvider: React.FC<{ children: React.ReactNode }> = ({
   );
   const [isTerminalOpen, setIsTerminalOpen] = useState(false);
   const [terminalHeight, setTerminalHeightState] = useState(
-    readStoredTerminalHeight,
+    DEFAULT_TERMINAL_HEIGHT,
   );
+
+  useEffect(() => {
+    setTerminalHeightState(readStoredTerminalHeight());
+  }, []);
 
   const setTerminalHeight = useCallback((height: number) => {
     setTerminalHeightState(height);

@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { useState } from "react";
 import { EXPLORER_STRUCTURE } from "../data/tabs";
 import type { TabObjectInterface, FolderInterface } from "../types/types";
@@ -71,7 +72,13 @@ function SidebarItem({
       style={{ paddingLeft: `${depth * 12 + 24}px` }}
     >
       <span className="inline-block aspect-square w-3">
-        <img src={tab.icon} alt={tab.title} />
+        <Image
+          src={tab.icon}
+          alt={tab.title}
+          width={16}
+          height={16}
+          loading="lazy"
+        />
       </span>
       <span className="truncate">{tab.title}</span>
     </div>

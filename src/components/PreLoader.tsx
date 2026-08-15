@@ -22,16 +22,16 @@ function PreLoader({ hideLoader }: PreLoaderProps) {
       gsap.set(preloaderRef.current, {
         clipPath: "polygon(0 0, 100% 0, 100% 100%, 0 100%)",
       });
-      const timeline = gsap.timeline({ delay: 1.7 });
+      const timeline = gsap.timeline({ delay: 0.3 });
       timeline.to(".heading-cursor", {
         opacity: 1,
         repeat: -1,
-        duration: 0.8,
+        duration: 0.5,
         ease: "power1.out",
       });
       timeline.from(".loader-heading", {
         text: "",
-        duration: 1,
+        duration: 0.4,
         ease: `steps(${loaderHeading.length})`,
       });
       timeline.to(preloaderRef.current, {

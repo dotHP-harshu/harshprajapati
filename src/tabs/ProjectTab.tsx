@@ -1,5 +1,7 @@
 "use client";
 
+import Image from "next/image";
+
 import { useRef, useState } from "react";
 import CodeEditor, {
   Line,
@@ -281,11 +283,14 @@ function ProjectTab({
           </div>
           <div className="flex-1 p-6 h-full flex justify-center items-center overflow-auto custom-scrollbar">
             <div className="w-full h-fit bg-vsc-editor border border-vsc-border relative group rounded-sm shadow-2xl overflow-hidden">
-              <img
-                src={banner}
-                alt={`${name} Banner`}
-                className="w-full h-auto object-contain opacity-90 group-hover:opacity-100 transition-opacity duration-500"
-              />
+<Image
+              src={banner}
+              alt={`${name} Banner`}
+              className="w-full h-auto object-contain opacity-90 group-hover:opacity-100 transition-opacity duration-500"
+              placeholder="blur"
+              blurDataURL="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 225'%3E%3C/svg%3E"
+              loading="lazy"
+            />
               <div className="absolute inset-0 bg-linear-to-b from-transparent to-black/40 pointer-events-none"></div>
               <div className="absolute inset-0 flex flex-col gap-4 items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity bg-black/20 backdrop-blur-[1px]">
                 <a

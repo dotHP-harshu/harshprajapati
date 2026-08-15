@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { useEditor } from "../context/EditorContext";
 
 function Breadcrum() {
@@ -21,7 +22,13 @@ function Breadcrum() {
       <div className="flex items-center gap-1 hover:bg-white/5 px-1 cursor-pointer rounded text-vsc-text">
         {activeTab && (
           <span className="inline-block aspect-square w-3">
-            <img src={activeTab.icon} alt={activeTab.title} />
+            <Image
+              src={activeTab.icon}
+              alt={activeTab.title}
+              width={16}
+              height={16}
+              loading="lazy"
+            />
           </span>
         )}
         <span>{activeTab.title}</span>

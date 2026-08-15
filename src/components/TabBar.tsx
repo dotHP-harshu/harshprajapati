@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import type { TabObjectInterface } from "../types/types";
 import { useEditor } from "../context/EditorContext";
 
@@ -26,7 +27,13 @@ function TabBar() {
             <div className="absolute top-0 left-0 w-full h-px bg-primary animate-in fade-in slide-in-from-top-1 duration-300"></div>
           )}
           <span className="inline-block aspect-square w-3">
-            <img src={tab.icon} alt={tab.title} />
+            <Image
+              src={tab.icon}
+              alt={tab.title}
+              width={16}
+              height={16}
+              loading="lazy"
+            />
           </span>
           <span className="truncate flex-1">{tab.title}</span>
           <div

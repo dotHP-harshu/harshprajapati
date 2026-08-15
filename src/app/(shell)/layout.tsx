@@ -2,8 +2,8 @@
 
 import { useEffect, useState } from "react";
 import type { ReactNode } from "react";
-import { usePathname } from "next/navigation";
-import { EditorProvider } from "@/context/EditorContext";
+import { usePathname, useRouter } from "next/navigation";
+import { EditorProvider, useEditor } from "@/context/EditorContext";
 import PreLoader from "@/components/PreLoader";
 import MobileWarning from "@/components/MobileWarning";
 import TitleBar from "@/components/TitleBar";
@@ -11,11 +11,13 @@ import NavigationBar from "@/components/NavigationBar";
 import TabBar from "@/components/TabBar";
 import Breadcrum from "@/components/Breadcrum";
 import StatusBar from "@/components/StatusBar";
-import TerminalPanel from "@/components/TerminalPanel";
 import AssistantToast from "@/components/AssistantToast";
+import TerminalPanel from "@/components/TerminalPanel";
 
 function ShellChrome({ children }: { children: ReactNode }) {
   const pathname = usePathname();
+  const router = useRouter();
+  const { isTerminalOpen } = useEditor();
   const [isLoading, setIsLoading] = useState(true);
   const [isShowingMobileWarning, setIsShowingMobileWarning] =
     useState<boolean>(false);
@@ -70,7 +72,7 @@ function ShellChrome({ children }: { children: ReactNode }) {
             {children}
           </main>
         </section>
-        <TerminalPanel />
+        <>{isTerminalOpen && <TerminalPanel />}</>
         <StatusBar />
         <AssistantToast />
       </div>

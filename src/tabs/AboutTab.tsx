@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { useRef, useState } from "react";
 import { useGSAP } from "@gsap/react";
 import gsap from "gsap";
@@ -106,11 +107,12 @@ const AboutTab = () => {
             {/* Image  */}
             <div className="w-full md:w-1/3 max-w-70">
               <div className="relative overflow-hidden image-container rounded-sm border border-vsc-border shadow-2xl opacity-0 scale-95">
-                <img
+                <Image
                   src={ABOUT_DATA.heroImage}
                   alt={`${ABOUT_DATA.name} - Web Developer`}
-                  onLoad={() => setImageLoaded(true)}
+                  priority
                   className="w-full h-auto object-center object-cover grayscale hover:grayscale-0 transition-all duration-500"
+                  onLoad={() => setImageLoaded(true)}
                 />
 
                 <div className="absolute inset-0 grid grid-cols-8 grid-rows-8 pointer-events-none">

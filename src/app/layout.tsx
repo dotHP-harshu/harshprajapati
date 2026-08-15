@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
 import "./globals.css";
 import { ThemeProvider } from "@/context/ThemeContext";
+import { inter, jetbrains, publicsans } from "@/font";
 import {
   SITE_URL,
   SITE_NAME,

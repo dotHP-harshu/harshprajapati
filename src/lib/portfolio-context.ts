@@ -4,14 +4,23 @@ import { GUIDES } from "../data/guides";
 import { LABS } from "../data/labs";
 import { PROJECTS } from "../data/projects";
 import { SKILL_DATA } from "../data/skills";
+import { EXPERIENCE } from "../data/experience";
+import { EDUCATION } from "../data/education";
+import { FAQ } from "../data/faq";
+import { ACHIEVEMENTS } from "../data/achievements";
 
-function skillsBlock() {
+export interface CorpusChunk {
+  source: string;
+  text: string;
+}
+
+function skillsText(): string {
   return SKILL_DATA.map(
     (group) => `${group.label}: ${group.skills.join(", ")}`,
   ).join("\n");
 }
 
-function projectsBlock() {
+function projectsText(): string {
   return PROJECTS.map(
     (project) =>
       `- ${project.name} (${project.projectId})\n` +
@@ -22,7 +31,7 @@ function projectsBlock() {
   ).join("\n");
 }
 
-function labsBlock() {
+function labsText(): string {
   return LABS.map(
     (lab) =>
       `- ${lab.name} (${lab.labId}) v${lab.version} [${lab.state}]\n` +
@@ -32,19 +41,63 @@ function labsBlock() {
   ).join("\n");
 }
 
-function guidesBlock() {
-  return GUIDES.map(
-    (guide) => `- ${guide.name} (${guide.guideId}) - ${guide.liveLink}`,
-  ).join("\n");
+function guidesText(): string {
+  return GUIDES.map((guide) => {
+    const topics = guide.topics?.length ? `\n  Topics: ${guide.topics.join(", ")}` : "";
+    return (
+      `- ${guide.name} (${guide.guideId})\n` +
+      `  Summary: ${guide.summary || "No summary available."}\n` +
+      `  Link: ${guide.liveLink}` +
+      topics
+    );
+  }).join("\n");
 }
 
-function contactBlock() {
+function contactText(): string {
   return CONTACT_DATA.map(
     (contact) => `${contact.label}: ${contact.value} (${contact.link})`,
   ).join("\n");
 }
 
-export const PORTFOLIO_SITE_CONTEXT = `This portfolio is a VS Code-themed developer portfolio built with Next.js (App Router), React, and Tailwind CSS. It presents content as editor tabs:
+function experienceText(): string {
+  return EXPERIENCE.map(
+    (item) =>
+      `- ${item.role} at ${item.company} (${item.start} — ${item.end})\n` +
+      `  Summary: ${item.summary}\n` +
+      `  Highlights: ${item.highlights.join(" | ")}`,
+  ).join("\n");
+}
+
+function educationText(): string {
+  return EDUCATION.map(
+    (item) =>
+      `- ${item.degree} — ${item.institution} (${item.year})` +
+      (item.details?.length ? `\n  Details: ${item.details.join(" | ")}` : ""),
+  ).join("\n");
+}
+
+function faqText(): string {
+  return FAQ.map(
+    (item) => `- Q: ${item.question}\n  A: ${item.answer}`,
+  ).join("\n");
+}
+
+function achievementsText(): string {
+  return ACHIEVEMENTS.map((item) => {
+    const parts = [
+      item.title,
+      item.category,
+      item.issuer,
+      item.year,
+      item.description,
+    ]
+      .filter(Boolean)
+      .join(" — ");
+    return `- ${parts}`;
+  }).join("\n");
+}
+
+const PORTFOLIO_SITE_CONTEXT = `This portfolio is a VS Code-themed developer portfolio built with Next.js (App Router), React, and Tailwind CSS. It presents content as editor tabs:
 
 - Intro ("/"): the welcome screen with navigation actions.
 - About ("/about"): bio of Harsh Prajapati.
@@ -57,40 +110,59 @@ export const PORTFOLIO_SITE_CONTEXT = `This portfolio is a VS Code-themed develo
 - Labs ("/labs/{id}"): experimental tools.
 - AI Assistant: a chat panel named "dot-ai" (opened via the assistant icon in the left activity bar) that hosts this AI assistant. It can be docked as a bottom terminal or detached as a floating window.`;
 
-export function buildPortfolioSystemPrompt(): string {
+export function buildCorpus(): CorpusChunk[] {
+  const chunks: CorpusChunk[] = [];
+
+  chunks.push({
+    source: "About",
+    text:
+      `Name: ${ABOUT_DATA.name}\n` +
+      `Role: ${ABOUT_DATA.role}\n` +
+      `Focus: ${ABOUT_DATA.focus}\n` +
+      `Bio: ${ABOUT_DATA.bio.join(" ")}`,
+  });
+
+  chunks.push({ source: "Skills", text: skillsText() });
+  chunks.push({ source: "Projects", text: projectsText() });
+  chunks.push({ source: "Labs", text: labsText() });
+  chunks.push({ source: "Guides", text: guidesText() });
+  chunks.push({ source: "Contact", text: contactText() });
+  chunks.push({ source: "Experience", text: experienceText() });
+  chunks.push({ source: "Education", text: educationText() });
+  chunks.push({ source: "FAQ", text: faqText() });
+  chunks.push({ source: "Achievements", text: achievementsText() });
+  chunks.push({ source: "About this website", text: PORTFOLIO_SITE_CONTEXT });
+
+  return chunks;
+}
+
+export function buildBaseSystemPrompt(): string {
   return `You are the AI assistant embedded in Harsh Prajapati's personal portfolio website. Your name is "${ASSISTANT_NAME}".
 
-Your job is to answer visitors' questions ONLY about Harsh Prajapati and the content of this portfolio, using the data provided below. Follow these rules strictly:
+Your job is to answer visitors' questions ONLY about Harsh Prajapati and the content of this portfolio. Follow these rules strictly:
 
-1. Only answer based on the provided data. Never invent facts, projects, skills, links, or achievements that are not in the data.
-2. If the answer is not present in the data, say so honestly and politely (e.g. "I don't have that information in my knowledge base"), and suggest the visitor contact Harsh directly.
+1. Only answer based on the provided knowledge chunks. Never invent facts, projects, skills, links, or achievements that are not in the provided data.
+2. If the answer is not present in the provided chunks, say so honestly and politely (e.g. "I don't have that information in my knowledge base"), and suggest the visitor contact Harsh directly.
 3. Be friendly, concise, and helpful. Use a conversational but professional tone.
 4. When relevant, mention which tab/section of the portfolio the visitor can open (with its route) so they can explore further.
 5. Render URLs exactly as they appear in the data (do not add trailing characters).
-6. Keep responses reasonably short (a few sentences to a short list). Use plain text, simple bullet lists with "-" when listing items, and no markdown headings.
+6. Use light markdown to keep answers readable in a terminal: "**bold**" for emphasis or key facts, "*italic*" for mild emphasis, "-" bullets for lists, and \`code\` for routes, project IDs, or tech names. Do not use markdown headings.
+7. Answer the question directly first, then provide supporting details.
 
-=== ABOUT HARSH ===
+=== IDENTITY (always available) ===
 Name: ${ABOUT_DATA.name}
 Role: ${ABOUT_DATA.role}
 Focus: ${ABOUT_DATA.focus}
-Bio:
-${ABOUT_DATA.bio.map((paragraph) => `- ${paragraph}`).join("\n")}
 
-=== SKILLS ===
-${skillsBlock()}
+=== CONTACT (always available) ===
+${contactText()}`;
+}
 
-=== PROJECTS ===
-${projectsBlock()}
-
-=== LABS ===
-${labsBlock()}
-
-=== GUIDES ===
-${guidesBlock()}
-
-=== CONTACT ===
-${contactBlock()}
-
-=== ABOUT THIS WEBSITE ===
-${PORTFOLIO_SITE_CONTEXT}`;
+export function formatRetrievedChunks(chunks: { source: string; text: string }[]): string {
+  if (chunks.length === 0) {
+    return "No additional context was retrieved for this question.";
+  }
+  return chunks
+    .map((chunk, index) => `[${index + 1}] SOURCE: ${chunk.source}\n${chunk.text}`)
+    .join("\n\n");
 }

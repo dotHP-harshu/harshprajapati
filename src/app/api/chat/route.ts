@@ -1,9 +1,13 @@
 import { NextResponse } from "next/server";
 import OpenAI from "openai";
-import { buildPortfolioSystemPrompt } from "@/lib/portfolio-context";
+import {
+  buildBaseSystemPrompt,
+  formatRetrievedChunks,
+} from "@/lib/portfolio-context";
+import { retrieveRelevant } from "@/lib/rag";
 
 export const runtime = "nodejs";
-export const maxDuration = 30;
+export const maxDuration = 60;
 
 interface ChatMessage {
   role: "user" | "assistant";
@@ -60,14 +64,25 @@ export async function POST(request: Request) {
   const model = process.env.GROQ_MODEL || "llama-3.3-70b-versatile";
 
   try {
+    const lastUserMessage =
+      [...history].reverse().find((m) => m.role === "user")?.content ?? "";
+    const retrieved = await retrieveRelevant(lastUserMessage, client);
+
+    const systemPrompt = [
+      buildBaseSystemPrompt(),
+      "",
+      "=== RETRIEVED KNOWLEDGE ===",
+      formatRetrievedChunks(retrieved),
+    ].join("\n");
+
     const completion = await client.chat.completions.create({
       model,
       messages: [
-        { role: "system", content: buildPortfolioSystemPrompt() },
+        { role: "system", content: systemPrompt },
         ...history,
       ],
       temperature: 0.4,
-      max_tokens: 600,
+      max_tokens: 2048,
     });
 
     const reply = completion.choices[0]?.message?.content?.trim();

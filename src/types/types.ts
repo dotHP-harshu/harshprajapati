@@ -54,4 +54,35 @@ export interface GuideDataInterface {
   guideId: string;
   liveLink: string;
   name: string;
+  summary?: string;
+  topics?: string[];
+}
+
+export interface ExperienceDataInterface {
+  role: string;
+  company: string;
+  start: string;
+  end: string;
+  summary: string;
+  highlights: string[];
+}
+
+export interface EducationDataInterface {
+  degree: string;
+  institution: string;
+  year: string;
+  details?: string[];
+}
+
+export interface FaqDataInterface {
+  question: string;
+  answer: string;
+}
+
+export interface AchievementDataInterface {
+  title: string;
+  category: "certification" | "award" | "recognition";
+  issuer?: string;
+  year?: string;
+  description?: string;
 }

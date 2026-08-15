@@ -20,7 +20,7 @@ export const SETTINGS_TAB: TabObjectInterface = {
 export const RESUME_TAB: TabObjectInterface = {
   tab: "resume",
   title: "resume.pdf",
-  icon: "/icons/pdf.svg",
+  icon: "/icons/pdf.png",
   color: "var(--vsc-text-dim)",
 };
 
@@ -64,7 +64,7 @@ export const PROJECT_TABS: TabObjectInterface[] = PROJECTS.map((_, index) => ({
 export const GUIDE_TABS: TabObjectInterface[] = GUIDES.map((_, index) => ({
   tab: `guide${index + 1}` as TabObjectInterface["tab"],
   title: `Guide-${index + 1}.web`,
-  icon: "/icons/web.svg",
+  icon: "/icons/guide.png",
   color: "var(--syntax-type)",
   folder: "guides",
 }));
@@ -72,7 +72,7 @@ export const GUIDE_TABS: TabObjectInterface[] = GUIDES.map((_, index) => ({
 export const LAB_TABS: TabObjectInterface[] = LABS.map((_, index) => ({
   tab: `lab${index + 1}` as TabObjectInterface["tab"],
   title: `Lab-${index + 1}.tool`,
-  icon: "/icons/lab.svg",
+  icon: "/icons/lab.png",
   color: "var(--syntax-type)",
   folder: "labs",
 }));

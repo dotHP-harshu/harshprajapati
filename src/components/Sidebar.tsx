@@ -70,7 +70,7 @@ function SidebarItem({
       }`}
       style={{ paddingLeft: `${depth * 12 + 24}px` }}
     >
-      <span className="inline-block aspect-square w-5">
+      <span className="inline-block aspect-square w-3">
         <img src={tab.icon} alt={tab.title} />
       </span>
       <span className="truncate">{tab.title}</span>

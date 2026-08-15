@@ -1,5 +1,8 @@
 "use client";
 
+import { useState } from "react";
+import { LuLoaderCircle } from "react-icons/lu";
+
 interface GuideProps {
   guideId: string;
   guideName: string;
@@ -7,6 +10,7 @@ interface GuideProps {
 }
 
 function GuideTab({ url, guideName }: GuideProps) {
+  const [isLoading, setIsLoading] = useState(true);
   return (
     <div className="flex-1 flex flex-col h-full overflow-hidden">
       {/* PREVIEW SECTION  */}
@@ -23,12 +27,22 @@ function GuideTab({ url, guideName }: GuideProps) {
         </div>
       </div>
       <div className="p-2 h-full min-h-[60dvh]">
+        {isLoading && (
+          <div
+            id="loader"
+            className={`flex w-full h-full justify-center items-center`}
+          >
+            <LuLoaderCircle className="animate-spin text-xl" />
+          </div>
+        )}
         <iframe
+          onLoad={() => setIsLoading(false)}
           src={url}
           title={guideName}
           width="100%"
           height="100%"
           style={{
+            display: isLoading ? "none" : "block",
             border: "none",
             borderRadius: "12px",
           }}

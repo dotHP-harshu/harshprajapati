@@ -1,0 +1,20 @@
+{
+  "short_name": "DotHP",
+  "name": "Harsh Prajapati | Web Developer Portfolio",
+  "icons": [
+    {
+      "src": "/images/dothp-logo.png",
+      "sizes": "64x64 32x32 24x24 16x16",
+      "type": "image/x-icon"
+    },
+    {
+      "src": "/images/dothp-logo.png",
+      "type": "image/png",
+      "sizes": "192x192"
+    }
+  ],
+  "start_url": ".",
+  "display": "standalone",
+  "theme_color": "#1e1e1e",
+  "background_color": "#1e1e1e"
+}

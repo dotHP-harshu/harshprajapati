@@ -25,7 +25,7 @@ function SidebarItem({
   handleTabClick,
   depth = 0,
 }: SidebarItemProps) {
-  const [isOpen, setIsOpen] = useState(true);
+  const [isOpen, setIsOpen] = useState(false);
   const isFolder = "children" in item;
 
   if (isFolder) {

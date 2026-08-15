@@ -13,7 +13,7 @@ export const INTRO_TAB: TabObjectInterface = {
 export const SETTINGS_TAB: TabObjectInterface = {
   tab: "settings",
   title: "Settings",
-  icon: "codicon-settings-gear",
+  icon: "/icons/setting.png",
   color: "var(--vsc-text-dim)",
 };
 

@@ -123,14 +123,31 @@ const AboutTab = () => {
 
             {/* Bio */}
             <div className="flex-1 space-y-6">
-              {ABOUT_DATA.bio.map((paragraph, index) => (
-                <p
-                  key={index}
-                  className="about-para text-lg md:text-xl leading-relaxed text-on-surface-variant font-light opacity-0 translate-y-5"
-                >
-                  {paragraph}
-                </p>
-              ))}
+              <p className="about-para text-lg md:text-xl leading-relaxed text-on-surface-variant font-light opacity-0 translate-y-5">
+                I’m{" "}
+                <span className="text-primary font-medium">
+                  Harsh Prajapati
+                </span>{" "}
+                a self-motivated Full-stack developer focused on building
+                reliable and user-friendly digital products. The work centers on
+                creating fast, responsive, and well-structured interfaces, with
+                a strong foundation in frontend development and growing
+                experience in full-stack technologies.
+              </p>
+              <p className="about-para text-lg md:text-xl leading-relaxed text-on-surface-variant font-light opacity-0 translate-y-5">
+                {/* <span className="text-syntax-type italic">
+                  clean architecture
+                </span>{" "} */}
+                Alongside web development, there is a strong interest in
+                learning and experimenting with{" "}
+                <span className="text-syntax-string italic">
+                  {" "}
+                  AI features and integrations
+                </span>
+                . The goal is to combine clean architecture, interactive design,
+                and modern technologies to turn complex ideas into simple and
+                intuitive experiences that deliver real value to users.
+              </p>
             </div>
           </div>
 

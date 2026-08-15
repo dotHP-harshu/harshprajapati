@@ -11,8 +11,8 @@ import { usePathname, useRouter } from "next/navigation";
 import type { TabObjectInterface } from "../types/types";
 import { TAB_TO_PATH, getTabForPath } from "../data/tabs";
 
-export const DEFAULT_TERMINAL_HEIGHT = 300;
-export const MIN_TERMINAL_HEIGHT = 160;
+export const DEFAULT_TERMINAL_HEIGHT = 500;
+export const MIN_TERMINAL_HEIGHT = 300;
 const TERMINAL_HEIGHT_KEY = "harshPortfolioTerminalHeight";
 
 interface EditorContextType {

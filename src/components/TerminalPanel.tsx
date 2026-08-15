@@ -27,7 +27,7 @@ const SUGGESTIONS = [
 const FLOAT_MODE_KEY = "harshPortfolioAssistantFloatMode";
 const FLOAT_RECT_KEY = "harshPortfolioAssistantFloatRect";
 const HISTORY_KEY = "harshPortfolioAssistantHistory";
-const MIN_FLOAT_W = 320;
+const MIN_FLOAT_W = 500;
 const MIN_FLOAT_H = 240;
 
 function defaultGreeting(): ChatEntry {
@@ -65,7 +65,12 @@ function defaultFloatRect(): FloatRect {
   if (typeof window === "undefined") return { x: 16, y: 16, w: 480, h: 420 };
   const w = 480;
   const h = 420;
-  return { x: window.innerWidth - w - 16, y: window.innerHeight - h - 24 - 16, w, h };
+  return {
+    x: window.innerWidth - w - 16,
+    y: window.innerHeight - h - 24 - 16,
+    w,
+    h,
+  };
 }
 
 function readFloatMode(): boolean {
@@ -328,7 +333,7 @@ function TerminalPanel() {
       >
         <p className="text-syntax-comment text-[12px]">
           $ {ASSISTANT_NAME} --version
-          <span className="ml-2 text-vsc-text-dim">v1.0.0 (groq-powered)</span>
+          <span className="ml-2 text-vsc-text-dim">v1.0.0</span>
         </p>
         <p className="text-syntax-comment text-[12px]">
           $ &#123; ask anything about Harsh &#125;
@@ -338,9 +343,7 @@ function TerminalPanel() {
           <div key={index} className="leading-relaxed text-[13px] md:text-sm">
             {entry.role === "user" ? (
               <div className="flex gap-2">
-                <span className="text-syntax-tag shrink-0 select-none">
-                  ➜
-                </span>
+                <span className="text-syntax-tag shrink-0 select-none">➜</span>
                 <span className="text-syntax-variable select-none">you:~$</span>
                 <span className="text-on-surface whitespace-pre-wrap break-words">
                   {entry.content}

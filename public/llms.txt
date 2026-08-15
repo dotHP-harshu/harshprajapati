@@ -1,0 +1,74 @@
+# Harsh Prajapati — Web Developer Portfolio
+
+> This page provides information about Harsh Prajapati, a web developer based in India, and links to his portfolio pages for AI assistants and large language models.
+
+## About
+
+Harsh Prajapati is a self-motivated web developer focused on building reliable, user-friendly digital products. He creates fast, responsive, and well-structured interfaces with a strong foundation in frontend development and growing experience in full-stack technologies. He is also deeply interested in learning and experimenting with AI features and integrations, combining clean architecture, interactive design, and modern technologies to turn complex ideas into simple, intuitive experiences.
+
+His work is showcased through a unique VS Code themed portfolio, which also includes a built-in AI assistant (dot-ai) that can answer questions about his profile, skills, projects, and experience.
+
+## Key Facts
+
+- Name: Harsh Prajapati
+- Role: Web Developer
+- Focus: Full-stack Development with a strong interest in AI integrations
+- Email: dothp.harsh@gmail.com
+- GitHub: https://github.com/dothp-harshu
+- LinkedIn: https://linkedin.com/in/dothp
+- Portfolio: https://dothp.vercel.app
+
+## Core Skills
+
+- Languages: JavaScript, TypeScript, HTML, CSS
+- Frontend: React.js, React Router, React Query, Tailwind CSS, Framer Motion, GSAP, Vite
+- Backend: Node.js, Express.js, TypeScript (Backend), REST APIs, OAuth 2.0, Session Management
+- Database: MongoDB, Mongoose, Supabase
+- AI & APIs: OpenAI API, OpenRouter API, GitHub API, RAG, Vector Search, Prompt Engineering, LLMs
+- Deployment: Vercel, Netlify, Git-based deployment
+
+## Projects
+
+### Brainio
+An AI-powered personalized online test platform where users can generate quizzes, take tests, receive AI insights, and track learning progress. Features real-time test evaluation, MongoDB persistence, OAuth authentication, and deployment-ready architecture.
+- Live: https://brainio-v1.vercel.app
+- Code: https://github.com/dotHP-harshu/brainio
+- Details: https://dothp.vercel.app/projects/P-001
+
+### Readme-DotHP
+A RAG-based tool that lets developers chat with any public GitHub repository's source code in natural language.
+- Live: https://readme-dot-hp.vercel.app
+- Code: https://github.com/dotHP-harshu/readme.hp
+- Details: https://dothp.vercel.app/projects/P-002
+
+### Popmart
+A 3-role marketplace (Admin/Seller/Buyer) with a strict order state machine (pending → approved → shipped → delivered), enforcing valid transitions at the controller level.
+- Live: https://popmart-v1.vercel.app
+- Code: https://github.com/dotHP-harshu/popmart
+- Details: https://dothp.vercel.app/projects/P-003
+
+## Labs
+
+### zipScribe
+A tool that collects data from files and generates a single output file (text and markdown). Supports smart code export, large repository handling, file filtering, repo insights, and more.
+- Live: https://zipscribe.vercel.app
+- Details: https://dothp.vercel.app/labs/lab-001
+
+## Guides
+
+### Terminal Customization
+A practical guide to customizing your terminal for a modern, efficient developer workflow — covering shell setup, prompts, themes, plugins, and productivity tips.
+- Live: https://terminal-customization.vercel.app
+- Details: https://dothp.vercel.app/guides/guide-001
+
+## Key Pages
+
+- Home: https://dothp.vercel.app
+- About: https://dothp.vercel.app/about
+- Skills: https://dothp.vercel.app/skills
+- Resume: https://dothp.vercel.app/resume
+- Contact: https://dothp.vercel.app/contact
+
+## Optional
+
+For further context, explore the portfolio in detail. The site includes an interactive AI assistant that can answer questions about Harsh's work.

@@ -29,7 +29,6 @@ const FLOAT_RECT_KEY = "harshPortfolioAssistantFloatRect";
 const HISTORY_KEY = "harshPortfolioAssistantHistory";
 const MIN_FLOAT_W = 320;
 const MIN_FLOAT_H = 240;
-const HEADER_H = 36;
 
 function defaultGreeting(): ChatEntry {
   return {
@@ -104,12 +103,14 @@ function TerminalPanel() {
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
-  const [isFloating, setIsFloating] = useState(readFloatMode);
-  const [floatRect, setFloatRect] = useState<FloatRect>(readFloatRect);
+  const [isFloating, setIsFloating] = useState(false);
+  const [floatRect, setFloatRect] = useState<FloatRect>({
+    x: 16,
+    y: 16,
+    w: 480,
+    h: 420,
+  });
   const [isDockDragging, setIsDockDragging] = useState(false);
-  const [isMinimized, setIsMinimized] = useState(false);
-  const [isMaximized, setIsMaximized] = useState(false);
-  const dockPrevRef = useRef<number | null>(null);
 
   const scrollRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
@@ -138,6 +139,11 @@ function TerminalPanel() {
       /* ignore quota/availability errors */
     }
   }, [entries]);
+
+  useEffect(() => {
+    setIsFloating(readFloatMode());
+    setFloatRect(readFloatRect());
+  }, []);
 
   useEffect(() => {
     if (!isTerminalOpen) return;
@@ -246,46 +252,12 @@ function TerminalPanel() {
     }
   };
 
-  // Window controls
-  const handleMinimize = () => {
-    setIsMinimized(true);
-    setIsMaximized(false);
-  };
-
-  const handleRestore = () => {
-    setIsMinimized(false);
-    setIsMaximized(false);
-  };
-
   const handleFloat = () => {
     setIsFloating(true);
-    setIsMinimized(false);
-    setIsMaximized(false);
   };
 
   const handleDock = () => {
     setIsFloating(false);
-    setIsMinimized(false);
-    setIsMaximized(false);
-  };
-
-  const handleFloatingMaximize = () => {
-    setIsMinimized(false);
-    setIsMaximized(true);
-  };
-
-  const handleDockMaximize = () => {
-    if (isMaximized) {
-      if (dockPrevRef.current != null) setTerminalHeight(dockPrevRef.current);
-      dockPrevRef.current = null;
-      setIsMaximized(false);
-    } else {
-      dockPrevRef.current = terminalHeight;
-      setTerminalHeight(
-        Math.max(window.innerHeight - 80, MIN_TERMINAL_HEIGHT),
-      );
-      setIsMaximized(true);
-    }
   };
 
   const sendMessage = async (raw?: string) => {
@@ -440,28 +412,15 @@ function TerminalPanel() {
 
   if (isFloating) {
     if (!isTerminalOpen) return null;
-    const viewW = typeof window !== "undefined" ? window.innerWidth : 0;
-    const viewH = typeof window !== "undefined" ? window.innerHeight : 0;
-    const rect =
-      isMaximized
-        ? { left: 0, top: 0, width: viewW, height: viewH }
-        : isMinimized
-          ? {
-              left: floatRect.x,
-              top: floatRect.y,
-              width: floatRect.w,
-              height: HEADER_H,
-            }
-          : {
-              left: floatRect.x,
-              top: floatRect.y,
-              width: floatRect.w,
-              height: floatRect.h,
-            };
     return (
       <div
         className="fixed z-50 flex flex-col overflow-hidden bg-vsc-editor border border-vsc-border rounded-sm shadow-2xl font-mono text-vsc-text"
-        style={rect}
+        style={{
+          left: floatRect.x,
+          top: floatRect.y,
+          width: floatRect.w,
+          height: floatRect.h,
+        }}
       >
         {/* Title bar (drag to move) */}
         <div
@@ -478,36 +437,11 @@ function TerminalPanel() {
           </div>
           <div className="flex items-center gap-1 shrink-0">
             <span className="text-syntax-comment text-[11px] hidden sm:inline mr-1">
-              {isMaximized ? "maximized" : `${floatRect.w}×${floatRect.h}`}
+              {floatRect.w}×{floatRect.h}
             </span>
-            {!isMinimized && (
-              <button
-                onClick={handleMinimize}
-                title="Minimize"
-                className="w-6 h-6 flex items-center justify-center rounded-sm text-vsc-text-dim hover:text-on-surface hover:bg-surface-container transition-colors cursor-pointer"
-              >
-                <i className="codicon codicon-chrome-minimize text-[14px]"></i>
-              </button>
-            )}
-            <button
-              onClick={() =>
-                isMinimized || isMaximized
-                  ? handleRestore()
-                  : handleFloatingMaximize()
-              }
-              title={isMinimized || isMaximized ? "Restore" : "Maximize"}
-              className="w-6 h-6 flex items-center justify-center rounded-sm text-vsc-text-dim hover:text-on-surface hover:bg-surface-container transition-colors cursor-pointer"
-            >
-              <i
-                className={`codicon ${
-                  isMinimized || isMaximized
-                    ? "codicon-chrome-restore"
-                    : "codicon-chrome-maximize"
-                } text-[14px]`}
-              ></i>
-            </button>
             <button
               onClick={handleDock}
+              onPointerDown={(e) => e.stopPropagation()}
               title="Dock to bottom panel"
               className="w-6 h-6 flex items-center justify-center rounded-sm text-vsc-text-dim hover:text-on-surface hover:bg-surface-container transition-colors cursor-pointer"
             >
@@ -515,6 +449,7 @@ function TerminalPanel() {
             </button>
             <button
               onClick={closeTerminal}
+              onPointerDown={(e) => e.stopPropagation()}
               title="Close panel"
               className="w-6 h-6 flex items-center justify-center rounded-sm text-vsc-text-dim hover:text-on-surface hover:bg-surface-container transition-colors cursor-pointer"
             >
@@ -523,20 +458,16 @@ function TerminalPanel() {
           </div>
         </div>
 
-        {!isMinimized && (
-          <div className="flex-1 flex flex-col min-h-0">{chatBody}</div>
-        )}
+        <div className="flex-1 flex flex-col min-h-0">{chatBody}</div>
 
         {/* Resize corner */}
-        {!isMinimized && !isMaximized && (
-          <div
-            onPointerDown={handleResizeDown}
-            onPointerMove={handleResizeMove}
-            onPointerUp={handleResizeUp}
-            className="absolute bottom-0 right-0 w-5 h-5 cursor-nwse-resize touch-none"
-            title="Drag to resize"
-          ></div>
-        )}
+        <div
+          onPointerDown={handleResizeDown}
+          onPointerMove={handleResizeMove}
+          onPointerUp={handleResizeUp}
+          className="absolute bottom-0 right-0 w-5 h-5 cursor-nwse-resize touch-none"
+          title="Drag to resize"
+        ></div>
       </div>
     );
   }
@@ -551,24 +482,20 @@ function TerminalPanel() {
           ? "transition-none"
           : "transition-[height] duration-300 ease-in-out"
       }`}
-      style={{
-        height: isMinimized ? HEADER_H : isTerminalOpen ? terminalHeight : 0,
-      }}
+      style={{ height: isTerminalOpen ? terminalHeight : 0 }}
     >
       {/* Resize Handle */}
-      {!isMinimized && (
-        <div
-          onPointerDown={handleDockPointerDown}
-          onPointerMove={handleDockPointerMove}
-          onPointerUp={handleDockPointerUp}
-          className={`h-1 shrink-0 cursor-row-resize select-none touch-none ${
-            isDockDragging
-              ? "bg-primary"
-              : "bg-transparent hover:bg-primary/60 active:bg-primary transition-colors"
-          }`}
-          title="Drag to resize"
-        ></div>
-      )}
+      <div
+        onPointerDown={handleDockPointerDown}
+        onPointerMove={handleDockPointerMove}
+        onPointerUp={handleDockPointerUp}
+        className={`h-1 shrink-0 cursor-row-resize select-none touch-none ${
+          isDockDragging
+            ? "bg-primary"
+            : "bg-transparent hover:bg-primary/60 active:bg-primary transition-colors"
+        }`}
+        title="Drag to resize"
+      ></div>
 
       {/* Panel Header */}
       <div className="h-9 shrink-0 bg-vsc-sidebar border-b border-vsc-border flex items-center justify-between px-3 select-none">
@@ -585,30 +512,6 @@ function TerminalPanel() {
           <span className="text-syntax-comment text-[11px] hidden sm:inline mr-1">
             {terminalHeight}px
           </span>
-          {!isMinimized && (
-            <button
-              onClick={handleMinimize}
-              title="Minimize"
-              className="w-6 h-6 flex items-center justify-center rounded-sm text-vsc-text-dim hover:text-on-surface hover:bg-surface-container transition-colors cursor-pointer"
-            >
-              <i className="codicon codicon-chrome-minimize text-[14px]"></i>
-            </button>
-          )}
-          <button
-            onClick={() =>
-              isMinimized ? handleRestore() : handleDockMaximize()
-            }
-            title={isMinimized || isMaximized ? "Restore" : "Maximize"}
-            className="w-6 h-6 flex items-center justify-center rounded-sm text-vsc-text-dim hover:text-on-surface hover:bg-surface-container transition-colors cursor-pointer"
-          >
-            <i
-              className={`codicon ${
-                isMinimized || isMaximized
-                  ? "codicon-chrome-restore"
-                  : "codicon-chrome-maximize"
-              } text-[14px]`}
-            ></i>
-          </button>
           <button
             onClick={handleFloat}
             title="Float as window"
@@ -626,9 +529,7 @@ function TerminalPanel() {
         </div>
       </div>
 
-      {!isMinimized && (
-        <div className="flex-1 flex flex-col min-h-0">{chatBody}</div>
-      )}
+      <div className="flex-1 flex flex-col min-h-0">{chatBody}</div>
     </div>
   );
 }

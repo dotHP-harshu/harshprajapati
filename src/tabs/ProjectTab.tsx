@@ -286,6 +286,8 @@ function ProjectTab({
 <Image
               src={banner}
               alt={`${name} Banner`}
+              width={1901}
+              height={911}
               className="w-full h-auto object-contain opacity-90 group-hover:opacity-100 transition-opacity duration-500"
               placeholder="blur"
               blurDataURL="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 225'%3E%3C/svg%3E"

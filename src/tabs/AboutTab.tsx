@@ -110,6 +110,8 @@ const AboutTab = () => {
                 <Image
                   src={ABOUT_DATA.heroImage}
                   alt={`${ABOUT_DATA.name} - Web Developer`}
+                  width={3002}
+                  height={4096}
                   priority
                   className="w-full h-auto object-center object-cover grayscale hover:grayscale-0 transition-all duration-500"
                   onLoad={() => setImageLoaded(true)}

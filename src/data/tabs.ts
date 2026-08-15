@@ -45,12 +45,20 @@ export const SKILLS_TAB: TabObjectInterface = {
   color: "var(--syntax-string)",
 };
 
+export const CHAT_TAB: TabObjectInterface = {
+  tab: "chat",
+  title: "assistant.terminal",
+  icon: "/icons/terminal.svg",
+  color: "var(--syntax-keyword)",
+};
+
 export const TABS: TabObjectInterface[] = [
   ABOUT_TAB,
   SKILLS_TAB,
   CONTACT_TAB,
   RESUME_TAB,
   SETTINGS_TAB,
+  CHAT_TAB,
 ];
 
 export const PROJECT_TABS: TabObjectInterface[] = PROJECTS.map((_, index) => ({
@@ -85,6 +93,7 @@ export const EXPLORER_STRUCTURE: (TabObjectInterface | FolderInterface)[] = [
   SKILLS_TAB,
   RESUME_TAB,
   CONTACT_TAB,
+  CHAT_TAB,
 ];
 
 export const TAB_TO_PATH: Record<TabObjectInterface["tab"], string> = {
@@ -94,6 +103,7 @@ export const TAB_TO_PATH: Record<TabObjectInterface["tab"], string> = {
   contact: "/contact",
   settings: "/settings",
   resume: "/resume",
+  chat: "/chat",
   ...Object.fromEntries(
     PROJECTS.map((project, index) => [
       `project${index + 1}`,

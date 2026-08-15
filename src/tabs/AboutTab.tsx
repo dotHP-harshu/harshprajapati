@@ -4,6 +4,7 @@ import { useRef, useState } from "react";
 import { useGSAP } from "@gsap/react";
 import gsap from "gsap";
 import TextPlugin from "gsap/TextPlugin";
+import { ABOUT_DATA } from "../data/about";
 
 gsap.registerPlugin(TextPlugin);
 
@@ -106,8 +107,8 @@ const AboutTab = () => {
             <div className="w-full md:w-1/3 max-w-70">
               <div className="relative overflow-hidden image-container rounded-sm border border-vsc-border shadow-2xl opacity-0 scale-95">
                 <img
-                  src="/images/hero-img.jpeg"
-                  alt="Harsh Prajapati - Web Developer"
+                  src={ABOUT_DATA.heroImage}
+                  alt={`${ABOUT_DATA.name} - Web Developer`}
                   onLoad={() => setImageLoaded(true)}
                   className="w-full h-auto object-center object-cover grayscale hover:grayscale-0 transition-all duration-500"
                 />
@@ -122,31 +123,14 @@ const AboutTab = () => {
 
             {/* Bio */}
             <div className="flex-1 space-y-6">
-              <p className="about-para text-lg md:text-xl leading-relaxed text-on-surface-variant font-light opacity-0 translate-y-5">
-                I’m{" "}
-                <span className="text-primary font-medium">
-                  Harsh Prajapati
-                </span>{" "}
-                a self-motivated web developer focused on building reliable and
-                user-friendly digital products. The work centers on creating
-                fast, responsive, and well-structured interfaces, with a strong
-                foundation in frontend development and growing experience in
-                full-stack technologies.
-              </p>
-              <p className="about-para text-lg md:text-xl leading-relaxed text-on-surface-variant font-light opacity-0 translate-y-5">
-                {/* <span className="text-syntax-type italic">
-                  clean architecture
-                </span>{" "} */}
-                Alongside web development, there is a strong interest in
-                learning and experimenting with{" "}
-                <span className="text-syntax-string italic">
-                  {" "}
-                  AI features and integrations
-                </span>
-                . The goal is to combine clean architecture, interactive design,
-                and modern technologies to turn complex ideas into simple and
-                intuitive experiences that deliver real value to users.
-              </p>
+              {ABOUT_DATA.bio.map((paragraph, index) => (
+                <p
+                  key={index}
+                  className="about-para text-lg md:text-xl leading-relaxed text-on-surface-variant font-light opacity-0 translate-y-5"
+                >
+                  {paragraph}
+                </p>
+              ))}
             </div>
           </div>
 

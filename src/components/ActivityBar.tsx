@@ -1,6 +1,6 @@
 "use client";
 
-import { SETTINGS_TAB } from "../data/tabs";
+import { SETTINGS_TAB, CHAT_TAB } from "../data/tabs";
 import { useEditor } from "../context/EditorContext";
 
 interface ActivityBarProps {
@@ -20,6 +20,10 @@ function ActivityBar({ setIsOpenSideBar, isOpenSidebar }: ActivityBarProps) {
   // Opens the Settings tab: activates it and adds it to the opened-tabs list only if it is not already open.
   const handleSettingsClick = () => {
     openTab(SETTINGS_TAB);
+  };
+
+  const handleChatClick = () => {
+    openTab(CHAT_TAB);
   };
 
   return (
@@ -54,6 +58,12 @@ function ActivityBar({ setIsOpenSideBar, isOpenSidebar }: ActivityBarProps) {
             Accounts
           </span>
         </div> */}
+        <div onClick={handleChatClick} className="w-full h-12 flex justify-center items-center cursor-pointer text-vsc-text-dim hover:text-on-surface group relative transition-colors duration-200">
+          <i className="codicon codicon-terminal text-2xl transition-transform duration-200 group-active:scale-90"></i>
+          <span className="absolute left-12 ml-2 px-2 py-1 bg-surface-container text-on-surface text-[12px] rounded border border-outline-variant opacity-0 group-hover:opacity-100 pointer-events-none z-50 whitespace-nowrap shadow-xl transition-opacity duration-150 delay-500">
+            AI Assistant
+          </span>
+        </div>
         <div onClick={handleSettingsClick} className="w-full h-12 flex justify-center items-center cursor-pointer text-vsc-text-dim hover:text-on-surface group relative transition-colors duration-200">
           <i className="codicon codicon-settings-gear text-2xl transition-transform duration-200 group-active:scale-90"></i>
           <span className="absolute left-12 ml-2 px-2 py-1 bg-surface-container text-on-surface text-[12px] rounded border border-outline-variant opacity-0 group-hover:opacity-100 pointer-events-none z-50 whitespace-nowrap shadow-xl transition-opacity duration-150 delay-500">

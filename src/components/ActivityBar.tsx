@@ -1,6 +1,6 @@
 "use client";
 
-import { SETTINGS_TAB, CHAT_TAB } from "../data/tabs";
+import { SETTINGS_TAB } from "../data/tabs";
 import { useEditor } from "../context/EditorContext";
 
 interface ActivityBarProps {
@@ -9,7 +9,7 @@ interface ActivityBarProps {
 }
 
 function ActivityBar({ setIsOpenSideBar, isOpenSidebar }: ActivityBarProps) {
-  const { openTab } = useEditor();
+  const { openTab, isTerminalOpen, toggleTerminal } = useEditor();
   const items = [
     { id: "search", icon: "codicon-search", label: "Search" },
     { id: "source", icon: "codicon-source-control", label: "Source Control" },
@@ -23,7 +23,7 @@ function ActivityBar({ setIsOpenSideBar, isOpenSidebar }: ActivityBarProps) {
   };
 
   const handleChatClick = () => {
-    openTab(CHAT_TAB);
+    toggleTerminal();
   };
 
   return (
@@ -58,10 +58,10 @@ function ActivityBar({ setIsOpenSideBar, isOpenSidebar }: ActivityBarProps) {
             Accounts
           </span>
         </div> */}
-        <div onClick={handleChatClick} className="w-full h-12 flex justify-center items-center cursor-pointer text-vsc-text-dim hover:text-on-surface group relative transition-colors duration-200">
-          <i className="codicon codicon-terminal text-2xl transition-transform duration-200 group-active:scale-90"></i>
+        <div onClick={handleChatClick} className={`w-full h-12 flex justify-center items-center cursor-pointer group relative transition-colors duration-200 ${isTerminalOpen ? "text-white border-l-2 border-white" : "text-vsc-text-dim hover:text-on-surface"}`}>
+          <i className="codicon codicon-copilot text-2xl transition-transform duration-200 group-active:scale-90"></i>
           <span className="absolute left-12 ml-2 px-2 py-1 bg-surface-container text-on-surface text-[12px] rounded border border-outline-variant opacity-0 group-hover:opacity-100 pointer-events-none z-50 whitespace-nowrap shadow-xl transition-opacity duration-150 delay-500">
-            AI Assistant
+            dot-ai
           </span>
         </div>
         <div onClick={handleSettingsClick} className="w-full h-12 flex justify-center items-center cursor-pointer text-vsc-text-dim hover:text-on-surface group relative transition-colors duration-200">

@@ -1,3 +1,5 @@
+export const ASSISTANT_NAME = "dot-ai";
+
 export const ABOUT_DATA = {
   name: "Harsh Prajapati",
   role: "Web Developer",

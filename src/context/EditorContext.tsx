@@ -10,14 +10,33 @@ import { usePathname, useRouter } from "next/navigation";
 import type { TabObjectInterface } from "../types/types";
 import { TAB_TO_PATH, getTabForPath } from "../data/tabs";
 
+export const DEFAULT_TERMINAL_HEIGHT = 300;
+export const MIN_TERMINAL_HEIGHT = 160;
+const TERMINAL_HEIGHT_KEY = "harshPortfolioTerminalHeight";
+
 interface EditorContextType {
   openedTabs: TabObjectInterface[];
   activeTab: TabObjectInterface;
   openTab: (tab: TabObjectInterface) => void;
   closeTab: (tab: TabObjectInterface) => void;
+  isTerminalOpen: boolean;
+  terminalHeight: number;
+  toggleTerminal: () => void;
+  openTerminal: () => void;
+  closeTerminal: () => void;
+  setTerminalHeight: (height: number) => void;
 }
 
 const EditorContext = createContext<EditorContextType | undefined>(undefined);
+
+function readStoredTerminalHeight(): number {
+  if (typeof window === "undefined") return DEFAULT_TERMINAL_HEIGHT;
+  const stored = sessionStorage.getItem(TERMINAL_HEIGHT_KEY);
+  const parsed = stored ? Number(stored) : NaN;
+  return Number.isFinite(parsed) && parsed >= MIN_TERMINAL_HEIGHT
+    ? parsed
+    : DEFAULT_TERMINAL_HEIGHT;
+}
 
 export const useEditor = () => {
   const context = useContext(EditorContext);
@@ -37,6 +56,27 @@ export const EditorProvider: React.FC<{ children: React.ReactNode }> = ({
   const [openedTabs, setOpenedTabs] = useState<TabObjectInterface[]>(() =>
     pathname === "/" ? [] : [activeTab],
   );
+  const [isTerminalOpen, setIsTerminalOpen] = useState(false);
+  const [terminalHeight, setTerminalHeightState] = useState(
+    readStoredTerminalHeight,
+  );
+
+  const setTerminalHeight = useCallback((height: number) => {
+    setTerminalHeightState(height);
+    sessionStorage.setItem(TERMINAL_HEIGHT_KEY, String(height));
+  }, []);
+
+  const toggleTerminal = useCallback(() => {
+    setIsTerminalOpen((prev) => !prev);
+  }, []);
+
+  const openTerminal = useCallback(() => {
+    setIsTerminalOpen(true);
+  }, []);
+
+  const closeTerminal = useCallback(() => {
+    setIsTerminalOpen(false);
+  }, []);
 
   const openTab = useCallback(
     (tab: TabObjectInterface) => {
@@ -73,7 +113,18 @@ export const EditorProvider: React.FC<{ children: React.ReactNode }> = ({
 
   return (
     <EditorContext.Provider
-      value={{ openedTabs, activeTab, openTab, closeTab }}
+      value={{
+        openedTabs,
+        activeTab,
+        openTab,
+        closeTab,
+        isTerminalOpen,
+        terminalHeight,
+        toggleTerminal,
+        openTerminal,
+        closeTerminal,
+        setTerminalHeight,
+      }}
     >
       {children}
     </EditorContext.Provider>

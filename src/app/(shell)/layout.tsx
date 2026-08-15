@@ -11,6 +11,8 @@ import NavigationBar from "@/components/NavigationBar";
 import TabBar from "@/components/TabBar";
 import Breadcrum from "@/components/Breadcrum";
 import StatusBar from "@/components/StatusBar";
+import TerminalPanel from "@/components/TerminalPanel";
+import AssistantToast from "@/components/AssistantToast";
 
 function ShellChrome({ children }: { children: ReactNode }) {
   const pathname = usePathname();
@@ -68,7 +70,9 @@ function ShellChrome({ children }: { children: ReactNode }) {
             {children}
           </main>
         </section>
+        <TerminalPanel />
         <StatusBar />
+        <AssistantToast />
       </div>
     </>
   );

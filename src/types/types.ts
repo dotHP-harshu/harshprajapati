@@ -9,7 +9,6 @@ const tabs = [
   "contact",
   "settings",
   "resume",
-  "chat",
   ...PROJECTS.map((_, index) => `project${index + 1}`),
   ...GUIDES.map((_, index) => `guide${index + 1}`),
   ...LABS.map((_, index) => `lab${index + 1}`),

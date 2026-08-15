@@ -1,4 +1,4 @@
-import { ABOUT_DATA } from "../data/about";
+import { ABOUT_DATA, ASSISTANT_NAME } from "../data/about";
 import { CONTACT_DATA } from "../data/contact";
 import { GUIDES } from "../data/guides";
 import { LABS } from "../data/labs";
@@ -55,10 +55,10 @@ export const PORTFOLIO_SITE_CONTEXT = `This portfolio is a VS Code-themed develo
 - Projects ("/projects/{id}"): individual project pages.
 - Guides ("/guides/{id}"): written guides.
 - Labs ("/labs/{id}"): experimental tools.
-- Chat ("/chat"): this AI assistant, rendered as a terminal.`;
+- AI Assistant: a chat panel named "dot-ai" (opened via the assistant icon in the left activity bar) that hosts this AI assistant. It can be docked as a bottom terminal or detached as a floating window.`;
 
 export function buildPortfolioSystemPrompt(): string {
-  return `You are the AI assistant embedded in Harsh Prajapati's personal portfolio website. Your name is "dothp-ai" (DotHP AI).
+  return `You are the AI assistant embedded in Harsh Prajapati's personal portfolio website. Your name is "${ASSISTANT_NAME}".
 
 Your job is to answer visitors' questions ONLY about Harsh Prajapati and the content of this portfolio, using the data provided below. Follow these rules strictly:
 

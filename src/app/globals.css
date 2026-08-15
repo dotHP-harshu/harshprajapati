@@ -1,26 +1,84 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Public+Sans:wght@400;500;600&display=swap");
 @import "tailwindcss";
+@import "@vscode/codicons/dist/codicon.css";
+
+@theme {
+  --font-sans: var(--font-family-sans, "Inter", ui-sans-serif, system-ui, sans-serif);
+  --font-mono: var(--font-family-mono, "JetBrains Mono", ui-monospace, SFMono-Regular, monospace);
+  --font-label: var(--font-family-label, "Inter", sans-serif);
+  --font-headline: var(--font-family-headline, "Inter", sans-serif);
+  --font-body: var(--font-family-body, "Inter", sans-serif);
+
+  --color-vsc-activity-bar: var(--vsc-activity-bar, #333333);
+  --color-vsc-sidebar: var(--vsc-sidebar, #252526);
+  --color-vsc-editor: var(--vsc-editor, #1e1e1e);
+  --color-vsc-status-bar: var(--vsc-status-bar, #007acc);
+  --color-vsc-title-bar: var(--vsc-title-bar, #3c3c3c);
+  --color-vsc-tab-active: var(--vsc-tab-active, #1e1e1e);
+  --color-vsc-tab-inactive: var(--vsc-tab-inactive, #2d2d2d);
+  --color-vsc-border: var(--vsc-border, #3c3c3c);
+  --color-vsc-text: var(--vsc-text, #cccccc);
+  --color-vsc-text-dim: var(--vsc-text-dim, #858585);
+
+  --color-primary: var(--primary-color, #007acc);
+  --color-primary-dim: var(--primary-color-dim, #005a9e);
+  --color-secondary: var(--secondary-color, #4ec9b0);
+  --color-tertiary: var(--tertiary-color, #ce9178);
+  --color-on-surface: var(--on-surface, #ffffff);
+  --color-on-surface-variant: var(--on-surface-variant, #cccccc);
+  --color-outline: var(--outline-color, #858585);
+  --color-outline-variant: var(--outline-variant, #3c3c3c);
+  --color-surface-container-low: var(--surface-container-low, #252526);
+  --color-surface-container: var(--surface-container, #2d2d2d);
+  --color-error-dim: var(--error-dim, #f14c4c);
+
+  --color-syntax-keyword: var(--syntax-keyword, #c586c0);
+  --color-syntax-variable: var(--syntax-variable, #9cdcfe);
+  --color-syntax-string: var(--syntax-string, #ce9178);
+  --color-syntax-function: var(--syntax-function, #dcdcaa);
+  --color-syntax-type: var(--syntax-type, #4ec9b0);
+  --color-syntax-number: var(--syntax-number, #b5cea8);
+  --color-syntax-comment: var(--syntax-comment, #6a9955);
+  --color-syntax-tag: var(--syntax-tag, #569cd6);
+}
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --font-family-sans: "Inter", sans-serif;
+  --font-family-mono: "JetBrains Mono", monospace;
+  --font-family-label: "Inter", sans-serif;
+  --font-family-headline: "Inter", sans-serif;
+  --font-family-body: "Inter", sans-serif;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+body{
+  background: var(--color-vsc-editor);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+.custom-scrollbar::-webkit-scrollbar {
+  width: 14px;
+  height: 14px;
+}
+.custom-scrollbar::-webkit-scrollbar-corner{
+  background: transparent;
+}
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: #ffffff1a;
+  border: 4px solid transparent;
+  background-clip: padding-box;
+}
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: #ffffff2a;
+  border: 4px solid transparent;
+  background-clip: padding-box;
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
+.scrollbar-hide {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
 }
